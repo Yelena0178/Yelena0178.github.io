@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yelena — 个人学术主页</title>
+  <meta name="description" content="Yelena 的个人学术主页：研究方向、论文与预印本、开源项目及研究笔记。">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Inline no-flash theme bootstrap -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("site-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : (prefersDark ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+
+  <!-- Minimalist geometric Y favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b4c7e'/%3E%3Cpath d='M20 18 L32 34 L44 18 M32 34 L32 48' stroke='%23faf9f6' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Refined serif & sans typography with safe system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#about" id="brand-name">Yelena</a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation"></nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="control-btn lang-btn"
+          id="lang-toggle"
+          aria-label="切换语言 / Switch language"
+        >EN</button>
+
+        <button
+          type="button"
+          class="control-btn icon-btn"
+          id="theme-toggle"
+          aria-label="切换主题 / Toggle theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Hero / About Section -->
+    <section id="about" class="hero-section" aria-labelledby="hero-name">
+      <div class="hero-top">
+        <div class="crest-slot" id="crest-slot" aria-hidden="true">Y</div>
+        <div class="hero-identity">
+          <h1 id="hero-name" class="hero-name">Yelena</h1>
+          <p id="hero-role" class="hero-role"></p>
+          <p id="hero-affiliation" class="hero-affiliation"></p>
+        </div>
+      </div>
+
+      <div id="hero-bio" class="hero-bio"></div>
+      <div id="hero-links" class="hero-links"></div>
+
+      <div id="interests-wrap" class="interests-wrap">
+        <h2 id="interests-heading" class="micro-heading"></h2>
+        <ul id="interests-list" class="interests-list"></ul>
+      </div>
+    </section>
+
+    <!-- Selected Works Section -->
+    <section id="works" class="content-section" aria-labelledby="works-heading">
+      <div class="section-header">
+        <h2 id="works-heading" class="section-title"></h2>
+      </div>
+      <div id="works-list" class="works-list"></div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="content-section" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading" class="section-title"></h2>
+      </div>
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <!-- Notes / Updates Section -->
+    <section id="notes" class="content-section" aria-labelledby="notes-heading">
+      <div class="section-header">
+        <h2 id="notes-heading" class="section-title"></h2>
+      </div>
+      <ul id="notes-list" class="notes-list"></ul>
+    </section>
+
+    <noscript>
+      <section class="noscript-notice">
+        <h2>Yelena</h2>
+        <p>请启用 JavaScript 以浏览完整双语学术主页内容。Please enable JavaScript to view the full bilingual homepage.</p>
+        <p><a href="https://github.com/Yelena0178">https://github.com/Yelena0178</a></p>
+      </section>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span id="footer-copy"></span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span id="footer-note" class="footer-note"></span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://github.com/Yelena0178" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
