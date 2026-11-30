@@ -22,12 +22,12 @@
   </script>
 
   <!-- Minimalist geometric Y favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b4c7e'/%3E%3Cpath d='M20 18 L32 34 L44 18 M32 34 L32 48' stroke='%23faf9f6' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23234674'/%3E%3Cpath d='M20 18 L32 34 L44 18 M32 34 L32 48' stroke='%23faf8f4' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 
-  <!-- Refined serif & sans typography with safe system fallbacks -->
+  <!-- Editorial Latin + Chinese serif, clean sans, and tabular monospace fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@400;500;600&display=swap">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -55,59 +55,101 @@
           aria-label="切换主题 / Toggle theme"
           aria-pressed="false"
         >
-          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
       </div>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content" class="container">
     <!-- Hero / About Section -->
     <section id="about" class="hero-section" aria-labelledby="hero-name">
-      <div class="hero-top">
-        <div class="crest-slot" id="crest-slot" aria-hidden="true">Y</div>
-        <div class="hero-identity">
-          <h1 id="hero-name" class="hero-name">Yelena</h1>
-          <p id="hero-role" class="hero-role"></p>
-          <p id="hero-affiliation" class="hero-affiliation"></p>
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="hero-top">
+            <div class="crest-slot" id="crest-slot" aria-hidden="true">Y</div>
+            <div class="hero-identity">
+              <h1 id="hero-name" class="hero-name">Yelena</h1>
+              <p id="hero-role" class="hero-role"></p>
+              <p id="hero-affiliation" class="hero-affiliation"></p>
+            </div>
+          </div>
+
+          <div id="hero-bio" class="hero-bio"></div>
+          <div id="hero-links" class="hero-links"></div>
+
+          <div id="interests-wrap" class="interests-wrap">
+            <h2 id="interests-heading" class="micro-heading"></h2>
+            <ul id="interests-list" class="interests-list"></ul>
+          </div>
         </div>
-      </div>
 
-      <div id="hero-bio" class="hero-bio"></div>
-      <div id="hero-links" class="hero-links"></div>
+        <!-- Subtle fine-line geodesic / spacetime diagram -->
+        <div class="hero-art" aria-hidden="true">
+          <svg class="geodesic-svg" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="geo-axes" stroke="currentColor" stroke-width="0.9">
+              <line x1="140" y1="16" x2="140" y2="264" />
+              <line x1="16" y1="140" x2="264" y2="140" />
+              <line x1="42" y1="42" x2="238" y2="238" stroke-dasharray="3 5" />
+              <line x1="238" y1="42" x2="42" y2="238" stroke-dasharray="3 5" />
+            </g>
 
-      <div id="interests-wrap" class="interests-wrap">
-        <h2 id="interests-heading" class="micro-heading"></h2>
-        <ul id="interests-list" class="interests-list"></ul>
+            <g class="geo-outer-ring">
+              <circle cx="140" cy="140" r="114" class="geo-stroke-muted" stroke-width="1" stroke-dasharray="4 6" />
+              <circle cx="254" cy="140" r="2.5" class="geo-node-gold" />
+              <circle cx="26" cy="140" r="2" class="geo-node-accent" />
+            </g>
+
+            <circle cx="140" cy="140" r="84" class="geo-stroke-soft" stroke-width="1" />
+            <circle cx="140" cy="140" r="52" class="geo-stroke-accent" stroke-width="1.05" />
+
+            <ellipse cx="140" cy="140" rx="106" ry="42" transform="rotate(-28 140 140)" class="geo-stroke-soft" stroke-width="1" />
+            <ellipse cx="140" cy="140" rx="106" ry="42" transform="rotate(28 140 140)" class="geo-stroke-gold" stroke-width="0.95" stroke-dasharray="3 4" />
+
+            <circle cx="140" cy="56" r="3" class="geo-node-accent" />
+            <circle cx="204" cy="96" r="2.6" class="geo-node-gold" />
+            <circle cx="78" cy="186" r="2.6" class="geo-node-accent" />
+
+            <circle cx="140" cy="140" r="9" class="geo-stroke-gold" stroke-width="1" />
+            <circle cx="140" cy="140" r="3.5" class="geo-focal-node" />
+          </svg>
+        </div>
       </div>
     </section>
 
     <!-- Selected Works Section -->
-    <section id="works" class="content-section" aria-labelledby="works-heading">
+    <section id="works" class="content-section reveal" aria-labelledby="works-heading">
       <div class="section-header">
+        <span class="section-index" aria-hidden="true">01</span>
         <h2 id="works-heading" class="section-title"></h2>
+        <span class="section-rule" aria-hidden="true"></span>
       </div>
       <div id="works-list" class="works-list"></div>
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="content-section" aria-labelledby="projects-heading">
+    <section id="projects" class="content-section reveal" aria-labelledby="projects-heading">
       <div class="section-header">
+        <span class="section-index" aria-hidden="true">02</span>
         <h2 id="projects-heading" class="section-title"></h2>
+        <span class="section-rule" aria-hidden="true"></span>
       </div>
       <div id="projects-grid" class="projects-grid"></div>
     </section>
 
     <!-- Notes / Updates Section -->
-    <section id="notes" class="content-section" aria-labelledby="notes-heading">
+    <section id="notes" class="content-section reveal" aria-labelledby="notes-heading">
       <div class="section-header">
+        <span class="section-index" aria-hidden="true">03</span>
         <h2 id="notes-heading" class="section-title"></h2>
+        <span class="section-rule" aria-hidden="true"></span>
       </div>
       <ul id="notes-list" class="notes-list"></ul>
     </section>
