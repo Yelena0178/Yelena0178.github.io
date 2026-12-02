@@ -62,19 +62,36 @@
     svg.setAttribute("stroke-linejoin", "round");
     svg.setAttribute("aria-hidden", "true");
 
-    var path = document.createElementNS(svgNS, "path");
     if (iconName === "github") {
-      path.setAttribute(
+      var ghPath = document.createElementNS(svgNS, "path");
+      ghPath.setAttribute(
         "d",
         "M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
       );
+      svg.appendChild(ghPath);
+    } else if (iconName === "code") {
+      var poly1 = document.createElementNS(svgNS, "polyline");
+      poly1.setAttribute("points", "16 18 22 12 16 6");
+      var poly2 = document.createElementNS(svgNS, "polyline");
+      poly2.setAttribute("points", "8 6 2 12 8 18");
+      svg.appendChild(poly1);
+      svg.appendChild(poly2);
+    } else if (iconName === "book") {
+      var book1 = document.createElementNS(svgNS, "path");
+      book1.setAttribute("d", "M4 19.5A2.5 2.5 0 0 1 6.5 17H20");
+      var book2 = document.createElementNS(svgNS, "path");
+      book2.setAttribute("d", "M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z");
+      svg.appendChild(book1);
+      svg.appendChild(book2);
     } else {
-      path.setAttribute("d", "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71");
-      var path2 = document.createElementNS(svgNS, "path");
-      path2.setAttribute("d", "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71");
-      svg.appendChild(path2);
+      var p1 = document.createElementNS(svgNS, "path");
+      p1.setAttribute("d", "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71");
+      var p2 = document.createElementNS(svgNS, "path");
+      p2.setAttribute("d", "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71");
+      svg.appendChild(p1);
+      svg.appendChild(p2);
     }
-    svg.appendChild(path);
+
     return svg;
   }
 
@@ -106,6 +123,33 @@
     return svg;
   }
 
+  function createDownArrowIcon() {
+    var svgNS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("width", "13");
+    svg.setAttribute("height", "13");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2.1");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+
+    var line = document.createElementNS(svgNS, "line");
+    line.setAttribute("x1", "12");
+    line.setAttribute("y1", "5");
+    line.setAttribute("x2", "12");
+    line.setAttribute("y2", "19");
+    svg.appendChild(line);
+
+    var poly = document.createElementNS(svgNS, "polyline");
+    poly.setAttribute("points", "19 12 12 19 5 12");
+    svg.appendChild(poly);
+
+    return svg;
+  }
+
   function applyTheme(theme) {
     currentTheme = theme === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = currentTheme;
@@ -128,23 +172,50 @@
     themeToggleBtn.setAttribute("title", isDark ? uiLang.themeLightAria : uiLang.themeDarkAria);
   }
 
-  function renderProfile(lang) {
+  function renderNavLinks(lang) {
+    var navEl = document.getElementById("nav-links");
+    if (!navEl) {
+      return;
+    }
+    clearNode(navEl);
+
+    var sectionListMap = {
+      works: content.works || [],
+      projects: content.projects || [],
+      notes: content.notes || []
+    };
+
+    (content.nav || []).forEach(function (item) {
+      if (sectionListMap[item.id] && sectionListMap[item.id].length === 0) {
+        return;
+      }
+      var a = document.createElement("a");
+      a.href = "#" + item.id;
+      a.textContent = t(item.label, lang);
+      a.addEventListener("click", function () {
+        if (activeTab !== "all" && activeTab !== item.id) {
+          activeTab = "all";
+          syncTabState();
+        }
+      });
+      navEl.appendChild(a);
+    });
+  }
+
+  function renderProfile(lang, uiLang) {
     var p = content.profile;
     var handleText = p.handle || "";
 
     document.getElementById("header-name").textContent = p.name;
     document.getElementById("hero-name").textContent = p.name;
 
-    var headerHandle = document.getElementById("header-handle");
+    var handlePill = document.getElementById("hero-handle-pill");
     var heroHandle = document.getElementById("hero-handle");
     if (handleText) {
-      headerHandle.textContent = handleText;
-      headerHandle.classList.remove("is-hidden");
       heroHandle.textContent = handleText;
-      heroHandle.classList.remove("is-hidden");
+      handlePill.classList.remove("is-hidden");
     } else {
-      headerHandle.classList.add("is-hidden");
-      heroHandle.classList.add("is-hidden");
+      handlePill.classList.add("is-hidden");
     }
 
     document.getElementById("hero-role").textContent = t(p.role, lang);
@@ -189,6 +260,26 @@
       }
       linksContainer.appendChild(a);
     });
+
+    // Secondary Explore anchor pill when sections exist
+    var firstVisibleSection = getFirstVisibleSectionId();
+    if (firstVisibleSection) {
+      var exploreLink = document.createElement("a");
+      exploreLink.className = "pill-link";
+      exploreLink.href = "#" + firstVisibleSection;
+      var exploreSpan = document.createElement("span");
+      exploreSpan.textContent = uiLang.exploreBtn || (lang === "zh" ? "浏览内容" : "Explore");
+      exploreLink.appendChild(exploreSpan);
+      exploreLink.appendChild(createDownArrowIcon());
+      linksContainer.appendChild(exploreLink);
+    }
+  }
+
+  function getFirstVisibleSectionId() {
+    if ((content.works || []).length > 0) return "works";
+    if ((content.projects || []).length > 0) return "projects";
+    if ((content.notes || []).length > 0) return "notes";
+    return "";
   }
 
   function renderInterests(lang, uiLang) {
@@ -227,6 +318,7 @@
 
   function renderTabs(uiLang) {
     var tabsEl = document.getElementById("feed-tabs");
+    var toolbarEl = tabsEl ? tabsEl.parentElement : null;
     if (!tabsEl) {
       return;
     }
@@ -234,10 +326,14 @@
     var tabs = getAvailableTabs(uiLang);
 
     if (tabs.length <= 1) {
-      tabsEl.style.display = "none";
+      if (toolbarEl) {
+        toolbarEl.style.display = "none";
+      }
       return;
     }
-    tabsEl.style.display = "";
+    if (toolbarEl) {
+      toolbarEl.style.display = "";
+    }
 
     var hasActive = tabs.some(function (tab) {
       return tab.id === activeTab;
@@ -309,50 +405,47 @@
       var article = document.createElement("article");
       article.className = "work-item";
 
-      var metaRow = document.createElement("div");
-      metaRow.className = "work-meta-row";
+      var yearCol = document.createElement("div");
+      yearCol.className = "work-year-col";
+      var yearEl = document.createElement("span");
+      yearEl.className = "work-year";
+      yearEl.textContent = work.year || "";
+      yearCol.appendChild(yearEl);
 
-      var authorsText = t(work.authors, lang);
-      if (authorsText) {
-        var authorsSpan = document.createElement("span");
-        authorsSpan.className = "work-authors-inline";
-        authorsSpan.textContent = authorsText;
-        metaRow.appendChild(authorsSpan);
-      }
+      var bodyCol = document.createElement("div");
+      bodyCol.className = "work-body-col";
 
-      if (work.year) {
-        var dot = document.createElement("span");
-        dot.setAttribute("aria-hidden", "true");
-        dot.textContent = "·";
-        metaRow.appendChild(dot);
+      var topLine = document.createElement("div");
+      topLine.className = "work-top-line";
 
-        var yearEl = document.createElement("span");
-        yearEl.className = "work-year";
-        yearEl.textContent = work.year;
-        metaRow.appendChild(yearEl);
-      }
+      var titleEl = document.createElement("h3");
+      titleEl.className = "work-title";
+      titleEl.textContent = t(work.title, lang);
+      topLine.appendChild(titleEl);
 
       var statusText = t(work.status, lang);
       if (statusText) {
         var badge = document.createElement("span");
         badge.className = "work-status";
         badge.textContent = statusText;
-        metaRow.appendChild(badge);
+        topLine.appendChild(badge);
       }
+      bodyCol.appendChild(topLine);
 
-      article.appendChild(metaRow);
-
-      var titleEl = document.createElement("h3");
-      titleEl.className = "work-title";
-      titleEl.textContent = t(work.title, lang);
-      article.appendChild(titleEl);
+      var authorsText = t(work.authors, lang);
+      if (authorsText) {
+        var authorsEl = document.createElement("p");
+        authorsEl.className = "work-authors";
+        authorsEl.textContent = authorsText;
+        bodyCol.appendChild(authorsEl);
+      }
 
       var summaryText = t(work.summary, lang);
       if (summaryText) {
         var summaryEl = document.createElement("p");
         summaryEl.className = "work-summary";
         summaryEl.textContent = summaryText;
-        article.appendChild(summaryEl);
+        bodyCol.appendChild(summaryEl);
       }
 
       if (Array.isArray(work.links) && work.links.length > 0) {
@@ -371,9 +464,11 @@
           }
           linksRow.appendChild(a);
         });
-        article.appendChild(linksRow);
+        bodyCol.appendChild(linksRow);
       }
 
+      article.appendChild(yearCol);
+      article.appendChild(bodyCol);
       listEl.appendChild(article);
     });
   }
@@ -386,47 +481,58 @@
     heading.textContent = uiLang.sections.projects;
     clearNode(gridEl);
 
-    items.forEach(function (proj) {
+    items.forEach(function (proj, idx) {
       var card = document.createElement("a");
-      card.className = "project-card";
+      card.className = "project-card spotlight-card";
       card.href = proj.href || "#";
       if (isExternalHref(proj.href)) {
         card.target = "_blank";
         card.rel = "noopener noreferrer";
       }
 
-      var top = document.createElement("div");
-      top.className = "project-card-top";
+      var head = document.createElement("div");
+      head.className = "project-card-head";
 
-      var nameEl = document.createElement("h3");
-      nameEl.className = "project-name";
-      nameEl.textContent = t(proj.name, lang);
-      top.appendChild(nameEl);
+      var iconBox = document.createElement("div");
+      iconBox.className = "project-icon-box";
+      iconBox.setAttribute("aria-hidden", "true");
+      iconBox.appendChild(createIconSvg(proj.icon || (idx % 2 === 0 ? "code" : "book")));
+      head.appendChild(iconBox);
 
-      var metaRight = document.createElement("div");
-      metaRight.className = "project-meta-right";
+      var headRight = document.createElement("div");
+      headRight.className = "project-head-right";
 
       var tagText = t(proj.tag, lang);
       if (tagText) {
         var tagEl = document.createElement("span");
         tagEl.className = "project-tag";
         tagEl.textContent = tagText;
-        metaRight.appendChild(tagEl);
+        headRight.appendChild(tagEl);
       }
 
-      var arrowWrap = document.createElement("span");
-      arrowWrap.className = "project-arrow";
-      arrowWrap.appendChild(createArrowIcon());
-      metaRight.appendChild(arrowWrap);
+      var arrowCircle = document.createElement("span");
+      arrowCircle.className = "project-arrow-circle";
+      arrowCircle.setAttribute("aria-hidden", "true");
+      arrowCircle.appendChild(createArrowIcon());
+      headRight.appendChild(arrowCircle);
 
-      top.appendChild(metaRight);
+      head.appendChild(headRight);
+
+      var body = document.createElement("div");
+      body.className = "project-card-body";
+
+      var nameEl = document.createElement("h3");
+      nameEl.className = "project-name";
+      nameEl.textContent = t(proj.name, lang);
+      body.appendChild(nameEl);
 
       var descEl = document.createElement("p");
       descEl.className = "project-desc";
       descEl.textContent = t(proj.description, lang);
+      body.appendChild(descEl);
 
-      card.appendChild(top);
-      card.appendChild(descEl);
+      card.appendChild(head);
+      card.appendChild(body);
       gridEl.appendChild(card);
     });
   }
@@ -435,7 +541,6 @@
     var heading = document.getElementById("notes-heading");
     var listEl = document.getElementById("notes-list");
     var items = content.notes || [];
-    var p = content.profile;
 
     heading.textContent = uiLang.sections.notes;
     clearNode(listEl);
@@ -444,59 +549,35 @@
       var li = document.createElement("li");
       li.className = "note-item";
 
-      var avatar = document.createElement("div");
-      avatar.className = "note-avatar";
-      avatar.setAttribute("aria-hidden", "true");
-      if (p.avatarUrl) {
-        var img = document.createElement("img");
-        img.src = p.avatarUrl;
-        img.alt = "";
-        avatar.appendChild(img);
-      } else {
-        avatar.textContent = p.monogram || p.name.charAt(0).toUpperCase();
-      }
-
-      var body = document.createElement("div");
-      body.className = "note-body";
-
-      var meta = document.createElement("div");
-      meta.className = "note-meta";
-
-      var authorEl = document.createElement("span");
-      authorEl.className = "note-author";
-      authorEl.textContent = p.name;
-      meta.appendChild(authorEl);
-
-      if (p.handle) {
-        var handleEl = document.createElement("span");
-        handleEl.className = "note-handle";
-        handleEl.textContent = p.handle;
-        meta.appendChild(handleEl);
-      }
-
-      if (note.date) {
-        var sep = document.createElement("span");
-        sep.className = "note-sep";
-        sep.setAttribute("aria-hidden", "true");
-        sep.textContent = "·";
-        meta.appendChild(sep);
-
-        var dateEl = document.createElement("span");
-        dateEl.className = "note-date";
-        dateEl.textContent = note.date;
-        meta.appendChild(dateEl);
-      }
+      var dateEl = document.createElement("span");
+      dateEl.className = "note-date";
+      dateEl.textContent = note.date || "";
 
       var textEl = document.createElement("p");
       textEl.className = "note-text";
       textEl.textContent = t(note.text, lang);
 
-      body.appendChild(meta);
-      body.appendChild(textEl);
-
-      li.appendChild(avatar);
-      li.appendChild(body);
+      li.appendChild(dateEl);
+      li.appendChild(textEl);
       listEl.appendChild(li);
+    });
+  }
+
+  function setupSpotlights() {
+    var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      return;
+    }
+    document.querySelectorAll(".spotlight-card").forEach(function (card) {
+      if (card.dataset.spotlightBound === "true") {
+        return;
+      }
+      card.dataset.spotlightBound = "true";
+      card.addEventListener("pointermove", function (e) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+        card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+      });
     });
   }
 
@@ -532,13 +613,15 @@
     }
 
     updateThemeButtonAria();
-    renderProfile(currentLang);
+    renderNavLinks(currentLang);
+    renderProfile(currentLang, uiLang);
     renderInterests(currentLang, uiLang);
     renderTabs(uiLang);
     renderWorks(currentLang, uiLang);
     renderProjects(currentLang, uiLang);
     renderNotes(currentLang, uiLang);
     syncTabState();
+    setupSpotlights();
     renderFooter(uiLang);
   }
 
@@ -553,7 +636,7 @@
       window.setTimeout(function () {
         renderAll(nextLang);
         mainEl.classList.remove("is-switching");
-      }, 80);
+      }, 90);
     });
   }
 

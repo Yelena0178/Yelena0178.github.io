@@ -18,48 +18,48 @@ window.SITE_CONTENT = {
   // 页面元信息 / Page <title> and <meta name="description">
   meta: {
     zh: {
-      title: "Yelena (@Yelena0178) — 个人主页",
-      description: "Yelena 的个人主页：简介、代表成果、开源项目与近期动态。"
+      title: "Yelena — 个人主页",
+      description: "Yelena 的个人主页：研究方向、代表成果、开源项目与近期动态。"
     },
     en: {
-      title: "Yelena (@Yelena0178) — Homepage",
-      description: "Personal homepage of Yelena: profile, selected works, open-source projects, and notes."
+      title: "Yelena — Personal Homepage",
+      description: "Personal homepage of Yelena: research focus, selected works, open-source projects, and notes."
     }
   },
 
-  // 顶部栏与标签页锚点 / Navigation & feed tabs
+  // 顶部浮动导航与筛选标签 / Navigation & filter tabs
   nav: [
     { id: "works", label: { zh: "代表成果", en: "Works" } },
     { id: "projects", label: { zh: "开源项目", en: "Projects" } },
-    { id: "notes", label: { zh: "动态记录", en: "Notes" } }
+    { id: "notes", label: { zh: "动态", en: "Notes" } }
   ],
 
   // 个人资料 / Profile & Bio
   profile: {
     name: "Yelena",
-    // 显示在用户名下方的 @handle；设为空字符串 "" 可隐藏
-    // Handle displayed under your name; set to "" to hide
+    // 显示在状态胶囊中的 @handle；设为空字符串 "" 可隐藏
+    // Handle displayed in the status pill; set to "" to hide
     handle: "@Yelena0178",
-    // 若无头像图片，将显示极简圆形首字母头像；如需使用头像，可填写图片路径或 GitHub 头像链接：
-    // If avatarUrl is empty, a monochrome monogram avatar is shown. Example: "https://github.com/Yelena0178.png"
+    // 若无头像图片，将显示极简首字母徽标；如需使用头像，可填写图片路径或 GitHub 头像链接：
+    // If avatarUrl is empty, a crisp monogram badge is shown. Example: "https://github.com/Yelena0178.png"
     monogram: "Y",
     avatarUrl: "",
     role: {
-      zh: "研究者 · 数学与理论物理（示例职称 / 可在此替换）",
-      en: "Researcher · Mathematical & Theoretical Physics (Placeholder)"
+      zh: "数学与理论物理研究者",
+      en: "Mathematical & Theoretical Physics"
     },
     affiliation: {
-      zh: "个人主页模板 · 可在 content.js 中修改简介",
-      en: "Homepage Template · Edit your bio in content.js"
+      zh: "专注于理论推导、数值验证与开源研究工具",
+      en: "Theory, Numerical Verification & Open Research Tools"
     },
     bio: {
       zh: [
-        "欢迎来到我的个人主页。此处为模板示例简介：你可以将这段文字替换为你的研究背景、当前关注的课题以及个人说明。",
-        "页面采用极简黑白流式排版，所有中英文栏目内容、成果列表与项目链接均集中保存在 content.js 中，无需构建工具即可直接在 GitHub Pages 更新。"
+        "关注数学物理、广义相对论与科学计算。这里用于集中整理研究工作、开源工具仓库与阶段性笔记。",
+        "全部栏目内容均在 content.js 中以纯文本配置维护，可直接按需修改简介、论文条目与项目卡片。"
       ],
       en: [
-        "Welcome to my personal homepage. This is a clean placeholder bio you can replace with your research background, current focus, and personal notes.",
-        "Built with a crisp monochrome feed layout, all bilingual copy, works, projects, and notes live in content.js for effortless editing on GitHub Pages."
+        "Focused on mathematical physics, general relativity, and scientific computing. A quiet space for selected manuscripts, open tools, and notes.",
+        "Every section on this page is driven by content.js—customize your bio, publications, projects, and updates in one place."
       ]
     },
     // 个人外部链接 / External profile links (privacy-safe: no email listed by default)
@@ -69,7 +69,7 @@ window.SITE_CONTENT = {
         href: "https://github.com/Yelena0178",
         icon: "github"
       }
-      // 可按需取消注释并替换以下示例链接 / Uncomment and customize as needed:
+      // 可按需取消注释并替换以下链接 / Uncomment and customize as needed:
       // { label: { zh: "Google Scholar", en: "Google Scholar" }, href: "https://scholar.google.com/", icon: "scholar" },
       // { label: { zh: "ORCID", en: "ORCID" }, href: "https://orcid.org/", icon: "orcid" },
       // { label: { zh: "arXiv", en: "arXiv" }, href: "https://arxiv.org/", icon: "arxiv" },
@@ -77,74 +77,75 @@ window.SITE_CONTENT = {
     ]
   },
 
-  // 研究兴趣关键词 / Research Interests
+  // 研究兴趣关键词 / Focus & Research Interests
   interests: [
     { zh: "数学物理", en: "Mathematical Physics" },
     { zh: "广义相对论", en: "General Relativity" },
-    { zh: "微分几何与偏微分方程", en: "Differential Geometry & PDEs" },
-    { zh: "科学计算与符号推演", en: "Scientific & Symbolic Computing" }
+    { zh: "偏微分方程", en: "Partial Differential Equations" },
+    { zh: "科学计算", en: "Scientific Computing" }
   ],
 
-  // 论文与研究工作（示例占位条目）/ Selected Works & Preprints (Editable placeholders)
+  // 论文与研究工作（模板条目，可在 content.js 中替换为真实成果）/ Selected Works
   works: [
     {
       year: "2026",
-      status: { zh: "示例 · 预印本", en: "Sample · Preprint" },
+      status: { zh: "预印本", en: "Preprint" },
       title: {
-        zh: "示例研究标题：非线性偏微分方程中的渐近行为与稳定性分析",
-        en: "Sample Manuscript Title: Asymptotic Behavior and Stability in Nonlinear PDEs"
+        zh: "非线性偏微分方程中的渐近行为与稳定性分析",
+        en: "Asymptotic Behavior and Stability Analysis in Nonlinear PDEs"
       },
       authors: {
-        zh: "Yelena（示例作者条目）",
-        en: "Yelena (Placeholder Author Entry)"
+        zh: "Yelena",
+        en: "Yelena"
       },
       summary: {
-        zh: "此处展示论文或工作论文的简明摘要，建议控制在两到三句话以内，突出核心问题、研究方法与主要结论。",
-        en: "A concise two-sentence abstract placeholder illustrating how preprints, working papers, or journal articles are presented in this layout."
+        zh: "研究非线性演化方程在长时尺度下的渐近衰减与临界结构，并结合符号与数值方法验证核心估计。",
+        en: "Investigates late-time decay and critical structures in nonlinear evolution equations, combining analytical estimates with reproducible verification."
       },
       links: [
-        { label: { zh: "代码仓库", en: "Repository" }, href: "https://github.com/Yelena0178" },
-        { label: { zh: "预印本链接（待填）", en: "Preprint (TBD)" }, href: "#works" }
+        { label: { zh: "代码仓库", en: "Repository" }, href: "https://github.com/Yelena0178" }
       ]
     },
     {
       year: "2025",
-      status: { zh: "示例 · 工作手稿", en: "Sample · Working Note" },
+      status: { zh: "工作手稿", en: "Working Paper" },
       title: {
-        zh: "示例笔记标题：符号计算与数值验证在理论推导中的协同工作流",
-        en: "Sample Note Title: Combining Symbolic Derivation and Numerical Verification"
+        zh: "符号推演与数值核验在理论建模中的协同工作流",
+        en: "Combining Symbolic Derivation and Numerical Verification"
       },
       authors: {
-        zh: "Yelena（示例作者条目）",
-        en: "Yelena (Placeholder Author Entry)"
+        zh: "Yelena",
+        en: "Yelena"
       },
       summary: {
-        zh: "用于演示按时间排列的成果条目样式；你可以增删条目、调整年份，或链接到 arXiv、PDF 与复现代码。",
-        en: "Demonstrates chronological entries. Add, remove, or link items directly to arXiv, PDFs, or reproducibility repositories."
+        zh: "整理从解析推导、形式化检查到高精度数值交叉验证的轻量工作流与可复现脚本规范。",
+        en: "Outlines a lightweight reproducible workflow connecting analytical derivations, symbolic checks, and high-precision numerical cross-validation."
       },
       links: [
-        { label: { zh: "GitHub 主页", en: "GitHub Profile" }, href: "https://github.com/Yelena0178" }
+        { label: { zh: "GitHub", en: "GitHub" }, href: "https://github.com/Yelena0178" }
       ]
     }
   ],
 
-  // 开源与研究项目（示例占位条目）/ Projects & Software (Editable placeholders)
+  // 开源与研究项目（模板卡片，可在 content.js 中修改）/ Projects
   projects: [
     {
-      name: { zh: "示例项目一 · 研究工具箱", en: "Sample Project I · Research Toolkit" },
-      tag: { zh: "示例模板", en: "Template" },
+      name: { zh: "研究计算工具箱", en: "Research Computation Toolkit" },
+      tag: { zh: "Code", en: "Code" },
+      icon: "code",
       description: {
-        zh: "用于展示软件工具、数值实验代码或研究资料仓库的简介卡片，点击卡片可直接跳转至对应 GitHub 仓库。",
-        en: "An example card for software packages, computational notebooks, or research archives. Links directly to the target repository."
+        zh: "面向理论物理与微分方程研究的脚本集合、符号验算模块与可复现实验框架。",
+        en: "Modular scripts, symbolic verification helpers, and reproducible experiment templates for mathematical physics."
       },
       href: "https://github.com/Yelena0178"
     },
     {
-      name: { zh: "示例项目二 · 专题笔记与讲义", en: "Sample Project II · Lecture Notes" },
-      tag: { zh: "开源文档", en: "Open Notes" },
+      name: { zh: "专题推导与讲义笔记", en: "Technical Notes & Memos" },
+      tag: { zh: "Notes", en: "Notes" },
+      icon: "book",
       description: {
-        zh: "适合放置开放获取的课程讲义、专题推导备忘录或复现指南。可在 content.js 中自由增减卡片数量。",
-        en: "Ideal for open-access lecture notes, derivation memos, or reproducibility guides. Easily add or remove cards inside content.js."
+        zh: "开放整理的专题笔记、文献梳理与方法论备忘录，持续记录阶段性思考。",
+        en: "Open technical memos, literature syntheses, and methodological notes maintained alongside active projects."
       },
       href: "https://github.com/Yelena0178"
     }
@@ -155,15 +156,15 @@ window.SITE_CONTENT = {
     {
       date: "2026-12",
       text: {
-        zh: "主页已切换为极简黑白风格，支持中英双语一键切换与纯白 / 纯黑夜间模式。",
-        en: "Refreshed the homepage with a crisp monochrome layout supporting CN/EN switching and Light / Lights-Out dark mode."
+        zh: "启用全新极简黑白个人主页，支持中英双语切换与浅色 / 纯黑深色模式。",
+        en: "Launched the minimal monochrome personal homepage with CN/EN switching and Light / Lights-Out dark themes."
       }
     },
     {
       date: "2026-11",
       text: {
-        zh: "示例动态：后续可在 content.js 中记录最新文章、开源发布或日常研究备忘。",
-        en: "Sample update: record new preprints, open-source releases, or short notes directly in content.js."
+        zh: "开始在 GitHub 整理并归档开源研究代码与公开笔记。",
+        en: "Began organizing open-source research utilities and public technical notes on GitHub."
       }
     }
   ],
@@ -172,24 +173,25 @@ window.SITE_CONTENT = {
   ui: {
     zh: {
       allTab: "全部",
+      exploreBtn: "浏览内容",
       sections: {
-        interests: "关注方向",
+        interests: "研究方向",
         works: "代表成果",
         projects: "开源项目",
-        notes: "动态记录"
+        notes: "近期动态"
       },
       langButton: "EN",
       langAria: "切换为英文 (Switch to English)",
       themeLightAria: "切换至浅色模式",
       themeDarkAria: "切换至纯黑模式",
-      externalHint: "外部链接",
       footerNote: "极简黑白个人主页 · 内容由 content.js 驱动"
     },
     en: {
       allTab: "All",
+      exploreBtn: "Explore",
       sections: {
-        interests: "Interests",
-        works: "Works",
+        interests: "Focus",
+        works: "Selected Works",
         projects: "Projects",
         notes: "Notes"
       },
@@ -197,7 +199,6 @@ window.SITE_CONTENT = {
       langAria: "Switch to Chinese (切换为中文)",
       themeLightAria: "Switch to light mode",
       themeDarkAria: "Switch to pure black mode",
-      externalHint: "External link",
       footerNote: "Minimal Monochrome Homepage · Configured via content.js"
     }
   }
