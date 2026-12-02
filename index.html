@@ -22,9 +22,9 @@
   </script>
 
   <!-- Crisp pure-black Y favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M20 18 L32 34 L44 18 M32 34 L32 48' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1419'/%3E%3Cpath d='M20 18 L32 34 L44 18 M32 34 L32 48' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 
-  <!-- Clean neo-grotesque & monospace typography -->
+  <!-- Clean sans-serif & monospace typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -34,21 +34,15 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Floating Frosted Glass Pill Navbar -->
-  <header class="floating-nav-wrap">
-    <div class="floating-nav">
-      <a class="nav-brand" href="#about" aria-label="Home">
-        <span class="nav-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 5l7 8.5L19 5M12 13.5V20" />
-          </svg>
-        </span>
-        <span id="header-name" class="nav-brand-text">Yelena</span>
-      </a>
+  <div class="app-shell">
+    <!-- Sticky Frosted Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <a class="brand-link" href="#about" id="header-name">Yelena</a>
+        <span class="header-handle" id="header-handle">@Yelena0178</span>
+      </div>
 
-      <nav class="nav-links" id="nav-links" aria-label="Primary navigation"></nav>
-
-      <div class="nav-controls">
+      <div class="header-controls">
         <button
           type="button"
           class="control-btn lang-btn"
@@ -63,104 +57,94 @@
           aria-label="切换主题 / Toggle theme"
           aria-pressed="false"
         >
-          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="main-content" class="page-container">
-    <!-- Asymmetric Two-Column Hero Bento -->
-    <section id="about" class="hero-bento" aria-labelledby="hero-name">
-      <div class="hero-intro">
-        <div class="status-pill" id="hero-handle-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="hero-handle">@Yelena0178</span>
+    <main id="main-content">
+      <!-- X-Style Airy Profile Header -->
+      <section id="about" class="profile-section" aria-labelledby="hero-name">
+        <div class="profile-banner" aria-hidden="true"></div>
+
+        <div class="profile-main">
+          <div class="profile-avatar-row">
+            <div class="crest-slot" id="crest-slot" aria-hidden="true"></div>
+            <div id="hero-links" class="hero-links"></div>
+          </div>
+
+          <div class="profile-body">
+            <h1 id="hero-name" class="hero-name">Yelena</h1>
+            <p id="hero-handle" class="profile-handle">@Yelena0178</p>
+
+            <div class="profile-meta">
+              <span id="hero-role" class="hero-role"></span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span id="hero-affiliation" class="hero-affiliation"></span>
+            </div>
+
+            <div id="hero-bio" class="hero-bio"></div>
+
+            <div id="interests-wrap" class="interests-wrap">
+              <span id="interests-heading" class="micro-heading"></span>
+              <ul id="interests-list" class="interests-list"></ul>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <h1 id="hero-name" class="hero-name">Yelena</h1>
-        <p id="hero-role" class="hero-role"></p>
+      <!-- X-Style Underline Tab Bar -->
+      <nav class="feed-tabs" id="feed-tabs" role="tablist" aria-label="Content sections"></nav>
 
-        <div id="hero-bio" class="hero-bio"></div>
+      <!-- Clean Airy Feed Stream -->
+      <div class="feed-stream" id="feed-stream">
+        <section id="works" class="feed-section" aria-labelledby="works-heading">
+          <div class="feed-section-label">
+            <h2 id="works-heading" class="feed-section-title"></h2>
+          </div>
+          <div id="works-list" class="works-list"></div>
+        </section>
 
-        <div id="hero-links" class="hero-links"></div>
+        <section id="projects" class="feed-section" aria-labelledby="projects-heading">
+          <div class="feed-section-label">
+            <h2 id="projects-heading" class="feed-section-title"></h2>
+          </div>
+          <div id="projects-grid" class="projects-grid"></div>
+        </section>
+
+        <section id="notes" class="feed-section" aria-labelledby="notes-heading">
+          <div class="feed-section-label">
+            <h2 id="notes-heading" class="feed-section-title"></h2>
+          </div>
+          <ul id="notes-list" class="notes-list"></ul>
+        </section>
       </div>
 
-      <aside class="hero-card spotlight-card" aria-label="Profile overview">
-        <!-- Minimalist monochrome bezier contour lines -->
-        <svg class="hero-wave-svg" viewBox="0 0 360 160" fill="none" aria-hidden="true">
-          <path d="M-10 118 C 75 72, 145 142, 235 88 C 290 55, 330 78, 375 44" stroke="currentColor" stroke-width="1" opacity="0.24" />
-          <path d="M-10 96 C 85 52, 155 120, 245 68 C 298 38, 338 60, 375 28" stroke="currentColor" stroke-width="1" opacity="0.16" />
-          <path d="M-10 138 C 68 94, 138 158, 228 108 C 284 76, 326 96, 375 64" stroke="currentColor" stroke-width="1" opacity="0.14" />
-          <circle cx="235" cy="88" r="2.5" fill="currentColor" opacity="0.4" />
-          <circle cx="145" cy="112" r="2" fill="currentColor" opacity="0.25" />
-        </svg>
+      <noscript>
+        <section class="noscript-notice">
+          <h2>Yelena</h2>
+          <p>请启用 JavaScript 以浏览完整双语主页内容。Please enable JavaScript to view the full bilingual homepage.</p>
+          <p><a href="https://github.com/Yelena0178">https://github.com/Yelena0178</a></p>
+        </section>
+      </noscript>
+    </main>
 
-        <div class="hero-card-top">
-          <div class="crest-slot" id="crest-slot" aria-hidden="true">Y</div>
-          <p id="hero-affiliation" class="hero-affiliation"></p>
-        </div>
-
-        <div id="interests-wrap" class="interests-wrap">
-          <h2 id="interests-heading" class="micro-heading"></h2>
-          <ul id="interests-list" class="interests-list"></ul>
-        </div>
-      </aside>
-    </section>
-
-    <!-- Sleek Segmented Filter Toolbar -->
-    <div class="content-toolbar">
-      <div class="segmented-tabs" id="feed-tabs" role="tablist" aria-label="Content filter"></div>
-    </div>
-
-    <!-- Clean Editorial Feed Sections -->
-    <div class="feed-stream" id="feed-stream">
-      <section id="works" class="feed-section" aria-labelledby="works-heading">
-        <div class="section-head">
-          <h2 id="works-heading" class="section-title"></h2>
-        </div>
-        <div id="works-list" class="works-list"></div>
-      </section>
-
-      <section id="projects" class="feed-section" aria-labelledby="projects-heading">
-        <div class="section-head">
-          <h2 id="projects-heading" class="section-title"></h2>
-        </div>
-        <div id="projects-grid" class="projects-grid"></div>
-      </section>
-
-      <section id="notes" class="feed-section" aria-labelledby="notes-heading">
-        <div class="section-head">
-          <h2 id="notes-heading" class="section-title"></h2>
-        </div>
-        <ul id="notes-list" class="notes-list"></ul>
-      </section>
-    </div>
-
-    <noscript>
-      <section class="noscript-notice">
-        <h2>Yelena</h2>
-        <p>请启用 JavaScript 以浏览完整双语主页内容。Please enable JavaScript to view the full bilingual homepage.</p>
-        <p><a href="https://github.com/Yelena0178">https://github.com/Yelena0178</a></p>
-      </section>
-    </noscript>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span id="footer-copy"></span>
-      <span class="footer-sep" aria-hidden="true">·</span>
-      <span id="footer-note" class="footer-note"></span>
-      <span class="footer-sep" aria-hidden="true">·</span>
-      <a href="https://github.com/Yelena0178" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
-  </footer>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span id="footer-copy"></span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span id="footer-note" class="footer-note"></span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="https://github.com/Yelena0178" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </div>
 
   <script src="content.js"></script>
   <script src="app.js"></script>
