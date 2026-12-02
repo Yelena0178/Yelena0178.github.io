@@ -1,5 +1,5 @@
 /**
- * 个人学术主页内容配置文件 / Personal Academic Homepage Content Configuration
+ * 个人主页内容配置文件 / Personal Homepage Content Configuration
  *
  * 使用说明 / How to edit:
  * 1. 本文件是整站内容的唯一数据源，支持直接通过 GitHub 网页端编辑器修改并提交。
@@ -18,18 +18,17 @@ window.SITE_CONTENT = {
   // 页面元信息 / Page <title> and <meta name="description">
   meta: {
     zh: {
-      title: "Yelena — 个人学术主页",
-      description: "Yelena 的个人学术主页：研究方向、论文与预印本、开源项目及研究笔记。"
+      title: "Yelena (@Yelena0178) — 个人主页",
+      description: "Yelena 的个人主页：简介、代表成果、开源项目与近期动态。"
     },
     en: {
-      title: "Yelena — Personal Academic Homepage",
-      description: "Personal academic homepage of Yelena: research interests, selected works, open-source projects, and notes."
+      title: "Yelena (@Yelena0178) — Homepage",
+      description: "Personal homepage of Yelena: profile, selected works, open-source projects, and notes."
     }
   },
 
-  // 顶部导航栏锚点 / Top navigation links
+  // 顶部栏与标签页锚点 / Navigation & feed tabs
   nav: [
-    { id: "about", label: { zh: "简介", en: "About" } },
     { id: "works", label: { zh: "代表成果", en: "Works" } },
     { id: "projects", label: { zh: "开源项目", en: "Projects" } },
     { id: "notes", label: { zh: "动态记录", en: "Notes" } }
@@ -38,8 +37,11 @@ window.SITE_CONTENT = {
   // 个人资料 / Profile & Bio
   profile: {
     name: "Yelena",
-    // 若无头像图片，将显示极简几何首字母徽标；如需使用头像，可填写图片路径或 GitHub 头像链接：
-    // If avatarUrl is empty, a minimalist monogram crest is shown. Example: "https://github.com/Yelena0178.png"
+    // 显示在用户名下方的 @handle；设为空字符串 "" 可隐藏
+    // Handle displayed under your name; set to "" to hide
+    handle: "@Yelena0178",
+    // 若无头像图片，将显示极简圆形首字母头像；如需使用头像，可填写图片路径或 GitHub 头像链接：
+    // If avatarUrl is empty, a monochrome monogram avatar is shown. Example: "https://github.com/Yelena0178.png"
     monogram: "Y",
     avatarUrl: "",
     role: {
@@ -47,17 +49,17 @@ window.SITE_CONTENT = {
       en: "Researcher · Mathematical & Theoretical Physics (Placeholder)"
     },
     affiliation: {
-      zh: "个人主页模板 · 请在 content.js 中更新所属机构与研究简介",
-      en: "Academic Homepage Template · Customize your affiliation and bio in content.js"
+      zh: "个人主页模板 · 可在 content.js 中修改简介",
+      en: "Homepage Template · Edit your bio in content.js"
     },
     bio: {
       zh: [
-        "欢迎来到我的个人学术主页。此处为模板示例简介：你可以将这段文字替换为你的学术背景、当前关注的研究问题以及合作方式说明。",
-        "本页面采用纯静态极简架构构建，所有栏目内容、双语文本、论文列表与项目链接均集中在 content.js 中维护，无需任何构建工具即可直接在 GitHub Pages 上部署更新。"
+        "欢迎来到我的个人主页。此处为模板示例简介：你可以将这段文字替换为你的研究背景、当前关注的课题以及个人说明。",
+        "页面采用极简黑白流式排版，所有中英文栏目内容、成果列表与项目链接均集中保存在 content.js 中，无需构建工具即可直接在 GitHub Pages 更新。"
       ],
       en: [
-        "Welcome to my personal academic homepage. This is a clean placeholder biography that you can replace with your academic background, current research focus, and collaboration notes.",
-        "Built as a zero-dependency static site, every section—bilingual copy, publications, projects, and timeline notes—is maintained in content.js for effortless editing and instant deployment on GitHub Pages."
+        "Welcome to my personal homepage. This is a clean placeholder bio you can replace with your research background, current focus, and personal notes.",
+        "Built with a crisp monochrome feed layout, all bilingual copy, works, projects, and notes live in content.js for effortless editing on GitHub Pages."
       ]
     },
     // 个人外部链接 / External profile links (privacy-safe: no email listed by default)
@@ -117,8 +119,8 @@ window.SITE_CONTENT = {
         en: "Yelena (Placeholder Author Entry)"
       },
       summary: {
-        zh: "用于演示多年度、按时间倒序排列的成果条目样式；你可以增删条目、调整年份，或链接到 arXiv、PDF 与复现代码。",
-        en: "Demonstrates chronological academic entries sorted by year. Add, remove, or link entries directly to arXiv, PDFs, or reproducibility artifacts."
+        zh: "用于演示按时间排列的成果条目样式；你可以增删条目、调整年份，或链接到 arXiv、PDF 与复现代码。",
+        en: "Demonstrates chronological entries. Add, remove, or link items directly to arXiv, PDFs, or reproducibility repositories."
       },
       links: [
         { label: { zh: "GitHub 主页", en: "GitHub Profile" }, href: "https://github.com/Yelena0178" }
@@ -151,17 +153,17 @@ window.SITE_CONTENT = {
   // 近期动态与更新日志 / Updates & Notes
   notes: [
     {
-      date: "2026-11",
+      date: "2026-12",
       text: {
-        zh: "启用个人学术主页模板（yelena0178.github.io），支持中英双语切换与浅色/深色阅读主题。",
-        en: "Launched the personal academic homepage template (yelena0178.github.io) with CN/EN toggle and light/dark themes."
+        zh: "主页已切换为极简黑白风格，支持中英双语一键切换与纯白 / 纯黑夜间模式。",
+        en: "Refreshed the homepage with a crisp monochrome layout supporting CN/EN switching and Light / Lights-Out dark mode."
       }
     },
     {
       date: "2026-11",
       text: {
-        zh: "示例动态：后续可在 content.js 中更新学术报告、论文发布、代码开源等最新进展。",
-        en: "Sample update: record upcoming talks, new preprints, or open-source releases by editing content.js."
+        zh: "示例动态：后续可在 content.js 中记录最新文章、开源发布或日常研究备忘。",
+        en: "Sample update: record new preprints, open-source releases, or short notes directly in content.js."
       }
     }
   ],
@@ -169,32 +171,34 @@ window.SITE_CONTENT = {
   // 界面固定文案 / Interface labels
   ui: {
     zh: {
+      allTab: "全部",
       sections: {
-        interests: "研究方向",
+        interests: "关注方向",
         works: "代表成果",
-        projects: "开源与项目",
-        notes: "近期动态"
+        projects: "开源项目",
+        notes: "动态记录"
       },
       langButton: "EN",
       langAria: "切换为英文 (Switch to English)",
       themeLightAria: "切换至浅色模式",
-      themeDarkAria: "切换至深色模式",
+      themeDarkAria: "切换至纯黑模式",
       externalHint: "外部链接",
-      footerNote: "极简学术主页模板 · 内容由 content.js 驱动"
+      footerNote: "极简黑白个人主页 · 内容由 content.js 驱动"
     },
     en: {
+      allTab: "All",
       sections: {
-        interests: "Research Interests",
-        works: "Selected Works",
-        projects: "Projects & Repositories",
-        notes: "Updates & Notes"
+        interests: "Interests",
+        works: "Works",
+        projects: "Projects",
+        notes: "Notes"
       },
       langButton: "中文",
       langAria: "Switch to Chinese (切换为中文)",
       themeLightAria: "Switch to light mode",
-      themeDarkAria: "Switch to dark mode",
+      themeDarkAria: "Switch to pure black mode",
       externalHint: "External link",
-      footerNote: "Minimalist Academic Template · Configured via content.js"
+      footerNote: "Minimal Monochrome Homepage · Configured via content.js"
     }
   }
 };

@@ -11,15 +11,11 @@
 
   var currentLang = resolveInitialLang();
   var currentTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  var activeTab = "all";
 
-  var mainContainer = document.getElementById("main-content");
+  var mainEl = document.getElementById("main-content");
   var langToggleBtn = document.getElementById("lang-toggle");
   var themeToggleBtn = document.getElementById("theme-toggle");
-  var progressBar = document.getElementById("scroll-progress");
-
-  var scrollSpyObserver = null;
-  var revealObserver = null;
-  var progressRafPending = false;
 
   function resolveInitialLang() {
     try {
@@ -49,6 +45,10 @@
     }
   }
 
+  function isExternalHref(href) {
+    return typeof href === "string" && /^https?:\/\//i.test(href);
+  }
+
   function createIconSvg(iconName) {
     var svgNS = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(svgNS, "svg");
@@ -57,7 +57,7 @@
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("fill", "none");
     svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-width", "1.9");
     svg.setAttribute("stroke-linecap", "round");
     svg.setAttribute("stroke-linejoin", "round");
     svg.setAttribute("aria-hidden", "true");
@@ -82,12 +82,12 @@
     var svgNS = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("class", "arrow-icon");
-    svg.setAttribute("width", "13");
-    svg.setAttribute("height", "13");
+    svg.setAttribute("width", "12");
+    svg.setAttribute("height", "12");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("fill", "none");
     svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-width", "2.1");
     svg.setAttribute("stroke-linecap", "round");
     svg.setAttribute("stroke-linejoin", "round");
     svg.setAttribute("aria-hidden", "true");
@@ -104,10 +104,6 @@
     svg.appendChild(poly);
 
     return svg;
-  }
-
-  function isExternalHref(href) {
-    return typeof href === "string" && /^https?:\/\//i.test(href);
   }
 
   function applyTheme(theme) {
@@ -132,45 +128,25 @@
     themeToggleBtn.setAttribute("title", isDark ? uiLang.themeLightAria : uiLang.themeDarkAria);
   }
 
-  function setActiveNavLink(sectionId) {
-    var navLinks = document.querySelectorAll("#site-nav a");
-    navLinks.forEach(function (link) {
-      var targetId = link.getAttribute("href").replace(/^#/, "");
-      if (targetId === sectionId) {
-        link.classList.add("is-active");
-      } else {
-        link.classList.remove("is-active");
-      }
-    });
-  }
-
-  function renderNav(lang) {
-    var navEl = document.getElementById("site-nav");
-    if (!navEl) {
-      return;
-    }
-    clearNode(navEl);
-    var items = content.nav || [];
-    items.forEach(function (item) {
-      var sectionListMap = {
-        works: content.works,
-        projects: content.projects,
-        notes: content.notes
-      };
-      if (sectionListMap[item.id] && sectionListMap[item.id].length === 0) {
-        return;
-      }
-      var a = document.createElement("a");
-      a.href = "#" + item.id;
-      a.textContent = t(item.label, lang);
-      navEl.appendChild(a);
-    });
-  }
-
   function renderProfile(lang) {
     var p = content.profile;
-    document.getElementById("brand-name").textContent = p.name;
+    var handleText = p.handle || "";
+
+    document.getElementById("header-name").textContent = p.name;
     document.getElementById("hero-name").textContent = p.name;
+
+    var headerHandle = document.getElementById("header-handle");
+    var heroHandle = document.getElementById("hero-handle");
+    if (handleText) {
+      headerHandle.textContent = handleText;
+      headerHandle.classList.remove("is-hidden");
+      heroHandle.textContent = handleText;
+      heroHandle.classList.remove("is-hidden");
+    } else {
+      headerHandle.classList.add("is-hidden");
+      heroHandle.classList.add("is-hidden");
+    }
+
     document.getElementById("hero-role").textContent = t(p.role, lang);
     document.getElementById("hero-affiliation").textContent = t(p.affiliation, lang);
 
@@ -196,9 +172,9 @@
 
     var linksContainer = document.getElementById("hero-links");
     clearNode(linksContainer);
-    (p.links || []).forEach(function (link) {
+    (p.links || []).forEach(function (link, idx) {
       var a = document.createElement("a");
-      a.className = "pill-link";
+      a.className = idx === 0 ? "pill-link is-primary" : "pill-link";
       a.href = link.href;
       if (isExternalHref(link.href)) {
         a.target = "_blank";
@@ -208,6 +184,9 @@
       var span = document.createElement("span");
       span.textContent = t(link.label, lang);
       a.appendChild(span);
+      if (isExternalHref(link.href)) {
+        a.appendChild(createArrowIcon());
+      }
       linksContainer.appendChild(a);
     });
   }
@@ -232,17 +211,97 @@
     });
   }
 
+  function getAvailableTabs(uiLang) {
+    var tabs = [{ id: "all", label: uiLang.allTab || (currentLang === "zh" ? "全部" : "All") }];
+    if ((content.works || []).length > 0) {
+      tabs.push({ id: "works", label: uiLang.sections.works });
+    }
+    if ((content.projects || []).length > 0) {
+      tabs.push({ id: "projects", label: uiLang.sections.projects });
+    }
+    if ((content.notes || []).length > 0) {
+      tabs.push({ id: "notes", label: uiLang.sections.notes });
+    }
+    return tabs;
+  }
+
+  function renderTabs(uiLang) {
+    var tabsEl = document.getElementById("feed-tabs");
+    if (!tabsEl) {
+      return;
+    }
+    clearNode(tabsEl);
+    var tabs = getAvailableTabs(uiLang);
+
+    if (tabs.length <= 1) {
+      tabsEl.style.display = "none";
+      return;
+    }
+    tabsEl.style.display = "";
+
+    var hasActive = tabs.some(function (tab) {
+      return tab.id === activeTab;
+    });
+    if (!hasActive) {
+      activeTab = "all";
+    }
+
+    tabs.forEach(function (tab) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tab-btn" + (tab.id === activeTab ? " is-active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("data-tab", tab.id);
+      btn.setAttribute("aria-selected", tab.id === activeTab ? "true" : "false");
+      btn.textContent = tab.label;
+
+      btn.addEventListener("click", function () {
+        if (activeTab === tab.id) {
+          return;
+        }
+        activeTab = tab.id;
+        syncTabState();
+      });
+
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  function syncTabState() {
+    var buttons = document.querySelectorAll("#feed-tabs .tab-btn");
+    buttons.forEach(function (btn) {
+      var isSelected = btn.getAttribute("data-tab") === activeTab;
+      btn.classList.toggle("is-active", isSelected);
+      btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+    });
+
+    var streamEl = document.getElementById("feed-stream");
+    if (streamEl) {
+      streamEl.classList.toggle("is-single-tab", activeTab !== "all");
+    }
+
+    var sectionMap = {
+      works: content.works || [],
+      projects: content.projects || [],
+      notes: content.notes || []
+    };
+
+    Object.keys(sectionMap).forEach(function (secId) {
+      var secEl = document.getElementById(secId);
+      if (!secEl) {
+        return;
+      }
+      var hasItems = sectionMap[secId].length > 0;
+      var shouldShow = hasItems && (activeTab === "all" || activeTab === secId);
+      secEl.classList.toggle("is-hidden", !shouldShow);
+    });
+  }
+
   function renderWorks(lang, uiLang) {
-    var section = document.getElementById("works");
     var heading = document.getElementById("works-heading");
     var listEl = document.getElementById("works-list");
     var items = content.works || [];
 
-    if (items.length === 0) {
-      section.classList.add("is-hidden");
-      return;
-    }
-    section.classList.remove("is-hidden");
     heading.textContent = uiLang.sections.works;
     clearNode(listEl);
 
@@ -250,47 +309,50 @@
       var article = document.createElement("article");
       article.className = "work-item";
 
-      var metaCol = document.createElement("div");
-      metaCol.className = "work-meta-col";
-      var yearEl = document.createElement("span");
-      yearEl.className = "work-year";
-      yearEl.textContent = work.year || "";
-      metaCol.appendChild(yearEl);
+      var metaRow = document.createElement("div");
+      metaRow.className = "work-meta-row";
 
-      var bodyCol = document.createElement("div");
-      bodyCol.className = "work-body-col";
+      var authorsText = t(work.authors, lang);
+      if (authorsText) {
+        var authorsSpan = document.createElement("span");
+        authorsSpan.className = "work-authors-inline";
+        authorsSpan.textContent = authorsText;
+        metaRow.appendChild(authorsSpan);
+      }
 
-      var headerLine = document.createElement("div");
-      headerLine.className = "work-header-line";
+      if (work.year) {
+        var dot = document.createElement("span");
+        dot.setAttribute("aria-hidden", "true");
+        dot.textContent = "·";
+        metaRow.appendChild(dot);
 
-      var titleEl = document.createElement("h3");
-      titleEl.className = "work-title";
-      titleEl.textContent = t(work.title, lang);
-      headerLine.appendChild(titleEl);
+        var yearEl = document.createElement("span");
+        yearEl.className = "work-year";
+        yearEl.textContent = work.year;
+        metaRow.appendChild(yearEl);
+      }
 
       var statusText = t(work.status, lang);
       if (statusText) {
         var badge = document.createElement("span");
         badge.className = "work-status";
         badge.textContent = statusText;
-        headerLine.appendChild(badge);
+        metaRow.appendChild(badge);
       }
-      bodyCol.appendChild(headerLine);
 
-      var authorsText = t(work.authors, lang);
-      if (authorsText) {
-        var authorsEl = document.createElement("p");
-        authorsEl.className = "work-authors";
-        authorsEl.textContent = authorsText;
-        bodyCol.appendChild(authorsEl);
-      }
+      article.appendChild(metaRow);
+
+      var titleEl = document.createElement("h3");
+      titleEl.className = "work-title";
+      titleEl.textContent = t(work.title, lang);
+      article.appendChild(titleEl);
 
       var summaryText = t(work.summary, lang);
       if (summaryText) {
         var summaryEl = document.createElement("p");
         summaryEl.className = "work-summary";
         summaryEl.textContent = summaryText;
-        bodyCol.appendChild(summaryEl);
+        article.appendChild(summaryEl);
       }
 
       if (Array.isArray(work.links) && work.links.length > 0) {
@@ -309,26 +371,18 @@
           }
           linksRow.appendChild(a);
         });
-        bodyCol.appendChild(linksRow);
+        article.appendChild(linksRow);
       }
 
-      article.appendChild(metaCol);
-      article.appendChild(bodyCol);
       listEl.appendChild(article);
     });
   }
 
   function renderProjects(lang, uiLang) {
-    var section = document.getElementById("projects");
     var heading = document.getElementById("projects-heading");
     var gridEl = document.getElementById("projects-grid");
     var items = content.projects || [];
 
-    if (items.length === 0) {
-      section.classList.add("is-hidden");
-      return;
-    }
-    section.classList.remove("is-hidden");
     heading.textContent = uiLang.sections.projects;
     clearNode(gridEl);
 
@@ -378,16 +432,11 @@
   }
 
   function renderNotes(lang, uiLang) {
-    var section = document.getElementById("notes");
     var heading = document.getElementById("notes-heading");
     var listEl = document.getElementById("notes-list");
     var items = content.notes || [];
+    var p = content.profile;
 
-    if (items.length === 0) {
-      section.classList.add("is-hidden");
-      return;
-    }
-    section.classList.remove("is-hidden");
     heading.textContent = uiLang.sections.notes;
     clearNode(listEl);
 
@@ -395,27 +444,59 @@
       var li = document.createElement("li");
       li.className = "note-item";
 
-      var dateEl = document.createElement("span");
-      dateEl.className = "note-date";
-      dateEl.textContent = note.date || "";
+      var avatar = document.createElement("div");
+      avatar.className = "note-avatar";
+      avatar.setAttribute("aria-hidden", "true");
+      if (p.avatarUrl) {
+        var img = document.createElement("img");
+        img.src = p.avatarUrl;
+        img.alt = "";
+        avatar.appendChild(img);
+      } else {
+        avatar.textContent = p.monogram || p.name.charAt(0).toUpperCase();
+      }
 
-      var textEl = document.createElement("span");
+      var body = document.createElement("div");
+      body.className = "note-body";
+
+      var meta = document.createElement("div");
+      meta.className = "note-meta";
+
+      var authorEl = document.createElement("span");
+      authorEl.className = "note-author";
+      authorEl.textContent = p.name;
+      meta.appendChild(authorEl);
+
+      if (p.handle) {
+        var handleEl = document.createElement("span");
+        handleEl.className = "note-handle";
+        handleEl.textContent = p.handle;
+        meta.appendChild(handleEl);
+      }
+
+      if (note.date) {
+        var sep = document.createElement("span");
+        sep.className = "note-sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = "·";
+        meta.appendChild(sep);
+
+        var dateEl = document.createElement("span");
+        dateEl.className = "note-date";
+        dateEl.textContent = note.date;
+        meta.appendChild(dateEl);
+      }
+
+      var textEl = document.createElement("p");
       textEl.className = "note-text";
       textEl.textContent = t(note.text, lang);
 
-      li.appendChild(dateEl);
-      li.appendChild(textEl);
-      listEl.appendChild(li);
-    });
-  }
+      body.appendChild(meta);
+      body.appendChild(textEl);
 
-  function updateSectionIndices() {
-    var sections = document.querySelectorAll(".content-section:not(.is-hidden)");
-    sections.forEach(function (section, idx) {
-      var badge = section.querySelector(".section-index");
-      if (badge) {
-        badge.textContent = (idx < 9 ? "0" : "") + (idx + 1);
-      }
+      li.appendChild(avatar);
+      li.appendChild(body);
+      listEl.appendChild(li);
     });
   }
 
@@ -423,70 +504,6 @@
     var year = new Date().getFullYear();
     document.getElementById("footer-copy").textContent = "© " + year + " " + content.profile.name;
     document.getElementById("footer-note").textContent = uiLang.footerNote;
-  }
-
-  function updateScrollProgress() {
-    progressRafPending = false;
-    if (!progressBar) {
-      return;
-    }
-    var doc = document.documentElement;
-    var scrollTop = window.scrollY || doc.scrollTop || 0;
-    var scrollRange = doc.scrollHeight - window.innerHeight;
-    var pct = scrollRange > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollRange) * 100)) : 0;
-    progressBar.style.width = pct.toFixed(2) + "%";
-  }
-
-  function setupObservers() {
-    var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var revealEls = document.querySelectorAll(".reveal");
-
-    if (prefersReduced || !("IntersectionObserver" in window)) {
-      revealEls.forEach(function (el) {
-        el.classList.add("is-visible");
-      });
-    } else {
-      if (revealObserver) {
-        revealObserver.disconnect();
-      }
-      revealObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-      );
-      revealEls.forEach(function (el) {
-        if (!el.classList.contains("is-hidden")) {
-          revealObserver.observe(el);
-        }
-      });
-    }
-
-    if ("IntersectionObserver" in window) {
-      if (scrollSpyObserver) {
-        scrollSpyObserver.disconnect();
-      }
-      scrollSpyObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              setActiveNavLink(entry.target.id);
-            }
-          });
-        },
-        { rootMargin: "-25% 0px -62% 0px", threshold: 0 }
-      );
-      document.querySelectorAll("main > section[id]").forEach(function (sec) {
-        if (!sec.classList.contains("is-hidden")) {
-          scrollSpyObserver.observe(sec);
-        }
-      });
-    }
   }
 
   function renderAll(lang) {
@@ -515,31 +532,28 @@
     }
 
     updateThemeButtonAria();
-    renderNav(currentLang);
     renderProfile(currentLang);
     renderInterests(currentLang, uiLang);
+    renderTabs(uiLang);
     renderWorks(currentLang, uiLang);
     renderProjects(currentLang, uiLang);
     renderNotes(currentLang, uiLang);
-    updateSectionIndices();
+    syncTabState();
     renderFooter(uiLang);
-    setupObservers();
-    setActiveNavLink("about");
-    updateScrollProgress();
   }
 
   if (langToggleBtn) {
     langToggleBtn.addEventListener("click", function () {
       var nextLang = currentLang === "zh" ? "en" : "zh";
-      if (!mainContainer) {
+      if (!mainEl) {
         renderAll(nextLang);
         return;
       }
-      mainContainer.classList.add("is-switching");
+      mainEl.classList.add("is-switching");
       window.setTimeout(function () {
         renderAll(nextLang);
-        mainContainer.classList.remove("is-switching");
-      }, 90);
+        mainEl.classList.remove("is-switching");
+      }, 80);
     });
   }
 
@@ -548,17 +562,6 @@
       applyTheme(currentTheme === "dark" ? "light" : "dark");
     });
   }
-
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!progressRafPending) {
-        progressRafPending = true;
-        window.requestAnimationFrame(updateScrollProgress);
-      }
-    },
-    { passive: true }
-  );
 
   applyTheme(currentTheme);
   renderAll(currentLang);
